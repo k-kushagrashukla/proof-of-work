@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Voice lead qualifier</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f4f8;--panel:#fff;--ink:#11151c;--muted:#566174;--line:#d8dee8;--accent:#1f4fe0;--on:#fff;--me:#e6ecfb;--hot:#e5482a;--warm:#c98a00;--cold:#2b7fd6;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1118;--panel:#151b25;--ink:#eef1f6;--muted:#a9b3c3;--line:#2a3342;--accent:#7ea2ff;--on:#0d1118;--me:#1b2745;--hot:#ff7a5c;--warm:#f0b429;--cold:#6db3ff}}
+:root[data-theme="dark"]{--bg:#0d1118;--panel:#151b25;--ink:#eef1f6;--muted:#a9b3c3;--line:#2a3342;--accent:#7ea2ff;--on:#0d1118;--me:#1b2745;--hot:#ff7a5c;--warm:#f0b429;--cold:#6db3ff}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+main{max-width:980px;margin:0 auto;padding:28px 16px 48px}
+h1{font:700 clamp(1.8rem,5vw,2.6rem)/1.1 "Bricolage Grotesque",Georgia,serif;letter-spacing:-.02em;margin:0}
+.sub{color:var(--muted);margin:10px 0 22px;max-width:56ch}
+.grid{display:grid;grid-template-columns:1.3fr 1fr;gap:16px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.who{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.who b{display:block}.who span{font-size:.85rem;color:var(--muted)}
+.avatar{width:46px;height:46px;border-radius:50%;background:var(--accent);color:var(--on);display:grid;place-items:center;font:700 1.2rem "Bricolage Grotesque",serif;position:relative;flex:none}
+.avatar.talk::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--accent);animation:ring 1.1s ease-out infinite}
+@keyframes ring{from{transform:scale(.85);opacity:.9}to{transform:scale(1.25);opacity:0}}
+@media(prefers-reduced-motion:reduce){.avatar.talk::after{animation:none}}
+.ghost{margin-left:auto;background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:6px 12px;cursor:pointer;font:inherit;font-size:.85rem}
+.chat{height:300px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:4px 2px}
+.msg{max-width:84%;padding:10px 13px;border-radius:14px;border:1px solid var(--line)}
+.msg.ai{align-self:flex-start;background:var(--bg)}
+.msg.me{align-self:flex-end;background:var(--me);border-color:transparent}
+.empty{margin:auto;color:var(--muted);text-align:center;max-width:30ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 8px;min-height:36px}
+.chip{border:1px solid var(--accent);color:var(--accent);background:none;border-radius:999px;padding:7px 13px;cursor:pointer;font:inherit;font-size:.9rem}
+.chip:hover{background:var(--accent);color:var(--on)}
+form{display:flex;gap:8px}
+input{flex:1;min-width:0;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+button{font:inherit}
+.btn{background:var(--accent);color:var(--on);border:0;border-radius:10px;padding:11px 16px;cursor:pointer;font-weight:600}
+.btn:disabled,input:disabled,.chip:disabled{opacity:.45;cursor:not-allowed}
+.mic{width:46px;border:1px solid var(--line);background:none;border-radius:10px;cursor:pointer;color:var(--ink)}
+.mic.on{background:var(--hot);color:#fff;border-color:var(--hot)}
+.start{width:100%;margin-top:12px;padding:14px;font-size:1.05rem}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.total{display:flex;align-items:baseline;gap:8px}
+.total span{font:700 3.4rem/1 "Bricolage Grotesque",serif}
+.total small{color:var(--muted)}
+.verdict{margin:6px 0 14px;font-weight:700;font-size:1.1rem;color:var(--muted)}
+.verdict.hot{color:var(--hot)}.verdict.warm{color:var(--warm)}.verdict.cold{color:var(--cold)}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+li .row{display:flex;justify-content:space-between;font-size:.9rem}
+li .row em{font-style:normal;color:var(--muted)}
+.track{height:8px;border-radius:99px;background:var(--bg);overflow:hidden;margin-top:5px;border:1px solid var(--line)}
+.fill{height:100%;width:0;background:var(--accent);transition:width .5s ease}
+.note{margin:14px 0 0;color:var(--muted);font-size:.92rem;white-space:pre-wrap}
+.foot{margin-top:18px;color:var(--muted);font-size:.85rem;max-width:70ch}
+</style>
+</head>
+<body>
+<main>
+  <h1>Voice lead qualifier</h1>
+  <p class="sub">Aria calls an inbound lead, asks five questions and scores the answers as hot, warm or cold, live. Talk, type or tap an answer.</p>
+  <div class="grid">
+    <section class="card" aria-label="Call">
+      <div class="who">
+        <div class="avatar" id="av">A</div>
+        <div><b>Aria</b><span id="status">Ready to call</span></div>
+        <button class="ghost" id="mute" type="button" aria-pressed="false">Voice on</button>
+      </div>
+      <div class="chat" id="chat" aria-live="polite"><p class="empty" id="empty">Press Start call. Aria will speak the questions out loud.</p></div>
+      <div class="chips" id="chips"></div>
+      <form id="f">
+        <button class="mic" id="mic" type="button" aria-label="Answer with your voice" hidden>Mic</button>
+        <input id="in" placeholder="Type your answer" autocomplete="off" disabled>
+        <button class="btn" id="send" disabled>Send</button>
+      </form>
+      <button class="btn start" id="start" type="button">Start call</button>
+    </section>
+    <aside class="card" aria-label="Lead score">
+      <div class="total"><span id="tot">0</span><small>out of 100</small></div>
+      <div class="verdict" id="verdict">Waiting for the call</div>
+      <ul id="bars"></ul>
+      <p class="note" id="note"></p>
+    </aside>
+  </div>
+  <p class="foot">How it works: the questions are fixed and the scoring is rule-based, so every run behaves the same. Voice needs Chrome or Edge and microphone access; if that is blocked here, typing and the tap answers work the same.</p>
+</main>
+<script>
+(function(){
+var Q=[
+{k:'role',label:'Authority',ask:'Thanks for reaching out. First, what is your role at your company?',chips:['Founder or CEO','Head of engineering','Product manager','Engineer']},
+{k:'need',label:'Need',ask:'Got it. What is the main problem you want to fix?',chips:['Leads go cold before anyone follows up','Everything is manual','Just exploring']},
+{k:'team',label:'Team size',ask:'How many people are on your team?',chips:['Just me','8','40','200']},
+{k:'time',label:'Timeline',ask:'When do you need this solved?',chips:['This week','This quarter','Next year','Not sure']},
+{k:'budget',label:'Budget',ask:'Last one. Do you have budget set aside?',chips:['Yes, it is approved','Working on it','No']}];
+function has(t,re){return re.test(t)}
+var S={
+role:function(t){if(has(t,/founder|ceo|cto|coo|owner|vp|head|director|chief|i decide/))return[20,'senior decision maker'];if(has(t,/lead|manager|principal|product/))return[12,'team lead'];return[5,'individual contributor']},
+need:function(t){if(has(t,/cold|slow|manual|losing|lost|miss|churn|pipeline|leads|waste|struggl|cannot|can't|behind|follow/))return[20,'clear, painful problem'];if(t.split(/\s+/).length>5)return[12,'problem described'];return[4,'no clear problem yet']},
+team:function(t){if(has(t,/just me|solo|alone/))return[4,'solo'];var m=t.match(/\d+/);var n=m?parseInt(m[0],10):0;if(!n)return[6,'size unknown'];if(n>=50)return[20,n+' people'];if(n>=10)return[14,n+' people'];if(n>=2)return[8,n+' people'];return[4,'solo']},
+time:function(t){if(has(t,/now|asap|today|week|urgent|immediate|this month/))return[20,'needs it now'];if(has(t,/quarter|soon|few weeks|next month/))return[13,'this quarter'];if(has(t,/year|later|someday|explor|not sure/))return[4,'no urgency'];return[8,'timeline unclear']},
+budget:function(t){if(has(t,/approved|yes|have|allocated|set aside|signed/)&&!has(t,/no budget|not yet/))return[20,'budget in place'];if(has(t,/working|maybe|depends|soon|not yet|process/))return[10,'budget in progress'];if(has(t,/no|none|nothing|just looking/))return[3,'no budget'];return[8,'budget unclear']}};
+var $=function(i){return document.getElementById(i)};
+var chat=$('chat'),chips=$('chips'),inp=$('in'),sendB=$('send'),startB=$('start'),micB=$('mic'),muteB=$('mute'),av=$('av'),stat=$('status');
+var step=-1,pts={},notes={},muted=false,rec=null,live=false,busy=false;
+var synth=window.speechSynthesis;
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+function setStatus(t){stat.textContent=t}
+function add(who,text){var e=$('empty');if(e)e.remove();var d=document.createElement('div');d.className='msg '+who;d.textContent=text;chat.appendChild(d);chat.scrollTop=chat.scrollHeight}
+function speak(text){return new Promise(function(res){
+ if(muted||!synth){res();return}
+ try{synth.cancel();var u=new SpeechSynthesisUtterance(text);var vs=synth.getVoices();
+ var v=vs.filter(function(x){return /en-IN/i.test(x.lang)})[0]||vs.filter(function(x){return /^en/i.test(x.lang)})[0];if(v)u.voice=v;u.rate=1;
+ u.onstart=function(){av.classList.add('talk')};
+ u.onend=u.onerror=function(){av.classList.remove('talk');res()};
+ synth.speak(u);setTimeout(function(){av.classList.remove('talk');res()},15000)}catch(e){res()}})}
+function bars(){var h='';Q.forEach(function(q){var p=pts[q.k]||0;h+='<li><div class="row"><span>'+q.label+'</span><em>'+(notes[q.k]||'not asked yet')+'</em></div><div class="track"><div class="fill" style="width:'+(p*5)+'%"></div></div></li>'});$('bars').innerHTML=h;
+ var t=0;for(var k in pts)t+=pts[k];$('tot').textContent=t;return t}
+function setChips(list){chips.innerHTML='';list.forEach(function(c){var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=c;b.onclick=function(){answer(c)};chips.appendChild(b)})}
+function enable(on){inp.disabled=!on;sendB.disabled=!on;Array.prototype.forEach.call(chips.children,function(c){c.disabled=!on});if(on&&!/Mobi/i.test(navigator.userAgent))inp.focus()}
+async function ask(){
+ step++;
+ if(step>=Q.length){return finish()}
+ enable(false);setStatus('Aria is speaking');setChips(Q[step].chips);enable(false);
+ add('ai',Q[step].ask);await speak(Q[step].ask);
+ enable(true);setStatus('Your turn');
+ if(SR&&!muted)listen();
+}
+async function answer(text){
+ text=(text||'').trim();if(!text||busy||step<0||step>=Q.length)return;busy=true;stopListen();enable(false);
+ add('me',text);inp.value='';
+ var q=Q[step],r=S[q.k](text.toLowerCase());pts[q.k]=r[0];notes[q.k]=r[1];bars();
+ busy=false;await ask();
+}
+function verdict(t){return t>=70?['hot','Hot lead. Book a call today.']:t>=45?['warm','Warm lead. Nurture and follow up this week.']:['cold','Cold lead. Add to a long-term sequence.']}
+async function finish(){
+ var t=bars(),v=verdict(t);var el=$('verdict');el.className='verdict '+v[0];el.textContent=v[1];
+ var line='That is everything. Based on your answers, this is a '+v[0]+' lead, with a score of '+t+' out of 100. Thanks for your time.';
+ add('ai',line);setStatus('Call ended');enable(false);chips.innerHTML='';startB.hidden=false;startB.textContent='Run it again';
+ $('note').textContent='Strongest signal: '+top()+'.';
+ await speak(line);
+}
+function top(){var b='',m=-1;Q.forEach(function(q){if((pts[q.k]||0)>m){m=pts[q.k]||0;b=q.label.toLowerCase()+' ('+notes[q.k]+')'}});return b}
+function listen(){
+ if(!SR||rec)return;
+ try{rec=new SR();rec.lang='en-IN';rec.interimResults=true;rec.continuous=false;var fin='';
+  rec.onstart=function(){live=true;micB.classList.add('on');setStatus('Listening')};
+  rec.onresult=function(e){var s='';for(var i=e.resultIndex;i<e.results.length;i++){s+=e.results[i][0].transcript;if(e.results[i].isFinal)fin=s}inp.value=s};
+  rec.onerror=function(e){if(e.error==='not-allowed'||e.error==='service-not-allowed'){setStatus('Mic blocked here. Type or tap an answer.');micB.hidden=true}};
+  rec.onend=function(){live=false;micB.classList.remove('on');rec=null;if(fin){var f=fin;fin='';answer(f)}else if(inp.value.trim()&&!inp.disabled){answer(inp.value)}else if(!inp.disabled&&stat.textContent==='Listening'){setStatus('Your turn')}};
+  rec.start()}catch(e){rec=null}
+}
+function stopListen(){if(rec){try{rec.abort()}catch(e){}rec=null}micB.classList.remove('on')}
+startB.onclick=function(){
+ stopListen();if(synth)synth.cancel();step=-1;pts={};notes={};chat.innerHTML='';bars();
+ $('verdict').className='verdict';$('verdict').textContent='Call in progress';$('note').textContent='';
+ startB.hidden=true;ask();
+};
+$('f').onsubmit=function(e){e.preventDefault();answer(inp.value)};
+micB.onclick=function(){if(live){stopListen()}else if(!inp.disabled){listen()}};
+muteB.onclick=function(){muted=!muted;muteB.textContent=muted?'Voice off':'Voice on';muteB.setAttribute('aria-pressed',String(muted));if(muted&&synth)synth.cancel()};
+if(SR)micB.hidden=false;
+if(synth&&synth.onvoiceschanged!==undefined)synth.onvoiceschanged=function(){};
+bars();
+})();
+</script>
+</body>
+</html>

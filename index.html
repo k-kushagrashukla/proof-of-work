@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kushagra Shukla: proof of work for GTM Engineer</title>
+<meta name="description" content="What I have built, the problem each one solved, and what it moved.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3f5f8;--surface:#ffffff;--ink:#12161c;--muted:#4a5565;--line:#d5dbe4;--accent:#1f4fe0;--accent-ink:#ffffff;--tag:#e6ecfb;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0e1218;--surface:#161c25;--ink:#eef1f6;--muted:#aab4c3;--line:#2b3442;--accent:#7ea2ff;--accent-ink:#0e1218;--tag:#1c2740;}
+}
+:root[data-theme="dark"]{--bg:#0e1218;--surface:#161c25;--ink:#eef1f6;--muted:#aab4c3;--line:#2b3442;--accent:#7ea2ff;--accent-ink:#0e1218;--tag:#1c2740;}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.6;font-size:17px}
+main{max-width:720px;margin:0 auto;padding:40px 20px 64px}
+h1,h2,h3{font-family:"Bricolage Grotesque",Georgia,"Times New Roman",serif;line-height:1.15;margin:0}
+h1{font-size:clamp(2rem,6vw,3rem);font-weight:700;letter-spacing:-0.02em}
+h2{font-size:1.5rem;font-weight:700;margin-top:48px;margin-bottom:8px}
+h3{font-size:1.2rem;font-weight:600}
+p{margin:0 0 12px}
+.lede{color:var(--muted);margin-top:16px;max-width:60ch}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible,.cta:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.cta{display:inline-block;margin-top:24px;padding:14px 22px;background:var(--accent);color:var(--accent-ink);font-weight:600;text-decoration:none;border-radius:10px}
+.cta:hover{filter:brightness(1.08)}
+.note{font-size:.9rem;color:var(--muted);margin-top:10px}
+.build{margin-top:24px;padding:20px 20px 12px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px}
+.build h3 a{text-decoration:none}
+.build h3 a:hover{text-decoration:underline}
+dl{margin:14px 0 4px;display:grid;grid-template-columns:7.5rem 1fr;gap:8px 16px}
+dt{font-weight:600;color:var(--muted);font-size:.95rem}
+dd{margin:0}
+@media (max-width:560px){dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:10px}}
+.small{margin-top:20px;padding:16px 20px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.small h3{margin-bottom:6px}
+ol{padding-left:22px;margin:12px 0}
+li{margin-bottom:8px}
+footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:.95rem}
+footer a{margin-right:16px}
+</style>
+</head>
+<body>
+<main>
+  <h1>I build the system, then show it running.</h1>
+  <p class="lede">I’m Kushagra Shukla, applying for GTM Engineer at Reo.Dev. Below is what I’ve built, the problem each thing solved, and what it moved. Only things I can show you.</p>
+  <a class="cta" href="demo/" target="_blank" rel="noopener">Try the live voice lead qualifier</a>
+  <p class="note">Works best in Chrome. Voice is optional: you can type or tap your answers.</p>
+
+  <h2>Closest to this role</h2>
+  <section class="build">
+    <h3><a href="demo/" target="_blank" rel="noopener">AI voice lead qualifier</a></h3>
+    <dl>
+      <dt>Problem</dt><dd>Qualifying a lead normally needs a person on the phone, which is slow and doesn’t scale.</dd>
+      <dt>What I built</dt><dd>First version built in about 24 hours, then rebuilt for reliability: a browser-based caller that speaks, listens, asks five questions and scores each person as hot, warm or cold, live.</dd>
+      <dt>What it moved</dt><dd>A working prototype that takes a lead from first contact to a hot or cold label with no human in the loop. It hasn’t run on a real pipeline yet, so I’m not claiming revenue.</dd>
+    </dl>
+  </section>
+
+  <h2>Shipped and in use</h2>
+  <section class="build">
+    <h3><a href="https://chitra.me/" target="_blank" rel="noopener">Chitra</a></h3>
+    <dl>
+      <dt>Problem</dt><dd>Friends in India want a quick drawing and guessing game that feels made for them, not a generic import.</dd>
+      <dt>What I built</dt><dd>A multiplayer drawing and guessing game, built solo and launched myself.</dd>
+      <dt>What it moved</dt><dd>200+ users on day 1.</dd>
+    </dl>
+  </section>
+  <section class="build">
+    <h3>Websites and WhatsApp automation for local businesses</h3>
+    <dl>
+      <dt>Problem</dt><dd>Local businesses needed a web presence and a faster way to answer customers.</dd>
+      <dt>What I built</dt><dd>Websites, plus a WhatsApp automation tool.</dd>
+      <dt>What it moved</dt><dd>I sold these in person, which is where I learned to chase leads and work through ambiguity.</dd>
+    </dl>
+  </section>
+  <section class="build">
+    <h3>Student communities</h3>
+    <dl>
+      <dt>Problem</dt><dd>Students in my college had little access to growth resources or builder events.</dd>
+      <dt>What I did</dt><dd>Organized an online hackathon on my own, and lent self-growth books free to students.</dd>
+      <dt>What it moved</dt><dd>50+ students took part in the hackathon, and 250+ students borrowed books.</dd>
+    </dl>
+  </section>
+  <section class="build">
+    <h3><a href="https://www.linkedin.com/in/kushagra-shukla66/" target="_blank" rel="noopener">Writing on LinkedIn</a></h3>
+    <dl>
+      <dt>Problem</dt><dd>Builders rarely explain what they ship in a way people want to read.</dd>
+      <dt>What I did</dt><dd>I write about what I build and learn.</dd>
+      <dt>What it moved</dt><dd>Some posts have crossed 50k impressions.</dd>
+    </dl>
+  </section>
+  <p class="note">More live work: <a href="https://me-vs-everyone.vercel.app/" target="_blank" rel="noopener">me-vs-everyone.vercel.app</a></p>
+
+  <h2>If I joined, my first month</h2>
+  <div class="small">
+    <ol>
+      <li>Map the inbound funnel and the signals you already have, and find the manual work.</li>
+      <li>Ship one workflow end to end: spot a signal, enrich the company, draft the outreach, send it and track every stage.</li>
+      <li>Put a dashboard on it so the whole team can see what moved, then repeat on the next bottleneck.</li>
+    </ol>
+    <p>I ship with Next.js, Node, Firebase and the Claude API. I haven’t used every tool in your stack yet, such as Clay, Firecrawl or Instantly, and I learn tools by building with them.</p>
+  </div>
+
+  <footer>
+    <a href="https://www.linkedin.com/in/kushagra-shukla66/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/k-kushagrashukla" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://chitra.me/" target="_blank" rel="noopener">chitra.me</a>
+  </footer>
+</main>
+</body>
+</html>
